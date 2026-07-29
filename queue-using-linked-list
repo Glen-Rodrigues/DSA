@@ -1,0 +1,105 @@
+import java.util.*;
+
+class Node
+{
+    int data;
+    Node next;
+    
+    Node(int data)
+    {
+        this.data = data;
+        this.next = null;
+    }
+}
+
+class Queue
+{
+    Node front = null;
+    Node rear = null;
+    int size = 0;
+    
+    Queue()
+    {
+        this.front = null;
+        this.rear = null;
+    }
+    
+    public void enque(int data)
+    {
+        Node newNode = new Node(data);
+        if (front == null)
+        {
+            front = newNode;
+            rear = newNode;
+            size++;
+            return;
+        }
+        rear.next = newNode;
+        rear = newNode;
+        size++;
+    }
+    
+    public void deque()
+    {
+        if (front == null)
+        {
+            return;
+        }
+        int ele = front.data;
+        front = front.next;
+        size--;
+        
+        if (front == null)
+        {
+            rear = null;
+        }
+        System.out.println("Deleted element is: " + ele);
+    }
+    
+    public void peek()
+    {
+        if (front == null)
+        {
+            return;
+        }
+        System.out.println("Peek element is: " + front.data);
+    }
+    
+    public void display()
+    {
+        if (front == null)
+        {
+            System.out.println("Queue is empty");
+            return;
+        }
+        Node curr = front;
+        System.out.println("Queue elements: ");
+        while (curr != null)
+        {
+            System.out.print(curr.data + " ");
+            curr = curr.next;
+        }
+        System.out.println();
+    }
+}
+
+public class Main
+{
+	public static void main(String[] args)
+	{
+		Scanner sc = new Scanner(System.in);
+		Queue q = new Queue();
+		while (true)
+		{
+		    int a = sc.nextInt();
+		    if (a == -1)
+		    {
+		        break;
+		    }
+		    q.enque(a);
+		}
+		q.display();
+		q.deque();
+		q.display();
+	}
+}
